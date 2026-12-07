@@ -7,12 +7,15 @@
       "table": "MyIngress.ipv4_lpm",
       "default_action": true,
       "action_name": "MyIngress.drop",
-      "action_params": { }
+      "action_params": {}
     },
     {
       "table": "MyIngress.ipv4_lpm",
       "match": {
-        "hdr.ipv4.dstAddr": ["10.0.1.1", 32]
+        "hdr.ipv4.dstAddr": [
+          "10.0.1.1",
+          32
+        ]
       },
       "action_name": "MyIngress.ipv4_forward",
       "action_params": {
@@ -23,7 +26,10 @@
     {
       "table": "MyIngress.ipv4_lpm",
       "match": {
-        "hdr.ipv4.dstAddr": ["10.0.2.2", 32]
+        "hdr.ipv4.dstAddr": [
+          "10.0.2.2",
+          32
+        ]
       },
       "action_name": "MyIngress.ipv4_forward",
       "action_params": {
@@ -34,24 +40,74 @@
     {
       "table": "MyIngress.ipv4_lpm",
       "match": {
-        "hdr.ipv4.dstAddr": ["10.0.3.3", 32]
+        "hdr.ipv4.dstAddr": [
+          "10.0.3.3",
+          32
+        ]
       },
       "action_name": "MyIngress.ipv4_forward",
       "action_params": {
-        "dstAddr": "08:00:00:00:03:00",
+        "dstAddr": "08:00:00:00:03:33",
         "port": 3
       }
     },
     {
       "table": "MyIngress.ipv4_lpm",
       "match": {
-        "hdr.ipv4.dstAddr": ["10.0.4.4", 32]
+        "hdr.ipv4.dstAddr": [
+          "10.0.4.4",
+          32
+        ]
       },
       "action_name": "MyIngress.ipv4_forward",
       "action_params": {
-        "dstAddr": "08:00:00:00:04:00",
+        "dstAddr": "08:00:00:00:04:44",
         "port": 4
       }
+    },
+    {
+      "table": "MyIngress.grupos_multicast",
+      "match": {
+        "meta.grupo": "239.1.1.1"
+      },
+      "action_name": "MyIngress.usar_grupo",
+      "action_params": {
+        "indice": 0
+      }
+    },
+    {
+      "table": "MyIngress.grupos_multicast",
+      "match": {
+        "meta.grupo": "239.1.1.2"
+      },
+      "action_name": "MyIngress.usar_grupo",
+      "action_params": {
+        "indice": 1
+      }
+    }
+  ],
+  "multicast_group_entries": [
+    {
+      "multicast_group_id": 1,
+      "replicas": [
+        {
+          "egress_port": 1,
+          "instance": 1
+        },
+        {
+          "egress_port": 2,
+          "instance": 1
+        },
+        {
+          "egress_port": 3,
+          "instance": 1
+        },
+        {
+          "egress_port": 4,
+          "instance": 1
+        }
+      ]
     }
   ]
 }
+
