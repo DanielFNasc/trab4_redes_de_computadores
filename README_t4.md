@@ -56,5 +56,4 @@ Para encerrar: `exit`, depois `make stop` e `make clean`.
    ```
    `membros = 6` (binário `0110`) indica as portas 2 e 3; `bloqueio_c1 = 4` indica que a porta 3 não quer a camada 1.
 4. `h1 pkill -f mcast_receiver.py`, ler `membros` de novo (volta a 0).
-5. `source testes.txt` e comentar o resultado.
 
