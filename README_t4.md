@@ -17,7 +17,7 @@ No CLI do Mininet:
 
 ```
 mininet> pingall
-mininet> source testes.txt
+mininet> source testes_t4.mn
 ```
 
 Para encerrar: `exit`, depois `make stop` e `make clean`.
@@ -31,7 +31,7 @@ Para encerrar: `exit`, depois `make stop` e `make clean`.
 | `mcast_receiver.py` | receptor manual e agente dos testes |
 | `mcast_sender.py` | emissor manual |
 | `mcast_common.py` | constantes e funções comuns |
-| `testes.txt` | inicia os agentes e roda os testes |
+| `testes_t4.mn` | inicia os agentes e roda os testes |
 
 
 ## Demonstração manual
